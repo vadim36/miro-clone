@@ -1,5 +1,5 @@
 function SignUp() {
-    return <>Sign Up</>
+  return <>Sign Up</>;
 }
 
 export const Component = SignUp;

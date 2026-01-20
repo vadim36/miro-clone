@@ -1,5 +1,5 @@
 function BoardsListPage() {
-    return <>Board Page</>
+  return <>Board Page</>;
 }
 
 export const Component = BoardsListPage;
