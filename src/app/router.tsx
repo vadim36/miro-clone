@@ -1,0 +1,31 @@
+import { createBrowserRouter, redirect } from "react-router-dom";
+import { App } from "./app";
+import { ROUTES } from "@/shared/model/routes";
+
+export const router = createBrowserRouter([
+    {
+        element: <App/>,
+        children: [
+            {
+                path: ROUTES.BOARDS,
+                lazy: () => import("@/features/boards-list/board-list.page")
+            },
+            {
+                path: ROUTES.BOARD,
+                lazy: () => import("@/features/board/board.page")
+            },
+            {
+                path: ROUTES.SIGNIN,
+                lazy: () => import("@/features/auth/signin.page")
+            },
+            {
+                path: ROUTES.SIGNUP,
+                lazy: () => import("@/features/auth/signup.page")
+            },
+            {
+                path: ROUTES.HOME,
+                loader: () => redirect(ROUTES.BOARDS)
+            }
+        ]
+    }
+]);
