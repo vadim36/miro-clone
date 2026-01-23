@@ -43,7 +43,7 @@ function BoardsListPage() {
           <input name="name" type="text" />
         </label>
       </form>
-      
+
       <ul className="flex flex-col">
         {boardsQuery.data?.map((board) => {
           return (

@@ -1,4 +1,4 @@
 import { setupWorker } from "msw/browser";
-import { handlers } from "./handlers";
+import { boardsHandlers } from "./handlers/boards";
 
-export const worker = setupWorker(...handlers);
+export const worker = setupWorker(...boardsHandlers, ...boardsHandlers);

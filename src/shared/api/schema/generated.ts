@@ -4,6 +4,88 @@
  */
 
 export interface paths {
+  "/auth/signin": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Sign in user */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SignInRequest"];
+        };
+      };
+      responses: {
+        /** @description Sign in successful */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": components["schemas"]["AuthResponse"];
+          };
+        };
+        401: components["responses"]["UnauthorizedError"];
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/auth/signup": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Sign Up new user */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["SignUpRequest"];
+        };
+      };
+      responses: {
+        /** @description Registration successful */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": components["schemas"]["AuthResponse"];
+          };
+        };
+        400: components["responses"]["BadRequestError"];
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/boards": {
     parameters: {
       query?: never;
@@ -108,13 +190,34 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
-    Board: {
+    SignInRequest: {
+      /** Format: email */
+      email: string;
+      /** Format: password */
+      password: string;
+    };
+    User: {
       id: string;
-      name: string;
+      /** Format: email */
+      email: string;
+    };
+    AuthResponse: {
+      accessToken: string;
+      user: components["schemas"]["User"];
     };
     Error: {
       message: string;
       code: string;
+    };
+    SignUpRequest: {
+      /** Format: email */
+      email: string;
+      /** Format: password */
+      password: string;
+    };
+    Board: {
+      id: string;
+      name: string;
     };
     CreateBoard: {
       name: string;
@@ -123,6 +226,15 @@ export interface components {
   responses: {
     /** @description Unauthorized */
     UnauthorizedError: {
+      headers: {
+        [name: string]: unknown;
+      };
+      content: {
+        "application/json": components["schemas"]["Error"];
+      };
+    };
+    /** @description Bad request */
+    BadRequestError: {
       headers: {
         [name: string]: unknown;
       };

@@ -1,0 +1,102 @@
+schemas:
+  User:
+    type: object
+    required:
+      - id
+      - email
+    properties:
+      id:
+        type: string
+      email:
+        type: string
+        format: email
+
+  SignInRequest:
+    type: object
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+        format: email
+      password:
+        type: string
+        format: password
+
+  SignUpRequest:
+    type: object
+    required:
+      - email
+      - password
+    properties:
+      email:
+        type: string
+        format: email
+      password:
+        type: string
+        format: password
+
+  AuthResponse:
+    type: object
+    required:
+      - accessToken
+      - user
+    properties:
+      accessToken:
+        type: string
+      user:
+        $ref: "#/schemas/User"
+
+signIn:
+  summary: Sign in user
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "#/schemas/SignInRequest"
+  responses:
+    "200":
+      description: Sign in successful
+      content:
+        application/json:
+          schema:
+            $ref: "#/schemas/AuthResponse"
+    "401":
+      $ref: "../shared/responses.yaml#/UnauthorizedError"
+
+signUp:
+  summary: Sign Up new user
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "#/schemas/SignUpRequest"
+  responses:
+    "201":
+      description: Registration successful
+      content:
+        application/json:
+          schema:
+            $ref: "#/schemas/AuthResponse"
+    "400":
+      $ref: "../shared/responses.yaml#/BadRequestError"
+
+refresh:
+  summary: Refresh access token
+  parameters:
+    - in: cookie
+      name: refreshToken
+      schema:
+        type: string
+  responses:
+    "200":
+      description: Access token refreshed successfully
+      content:
+        application/json:
+          schema:
+            $ref: "#/schemas/AuthResponse"
+    "401":
+      $ref: "../shared/responses.yaml#/UnauthorizedError"
