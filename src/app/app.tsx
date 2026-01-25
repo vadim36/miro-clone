@@ -7,7 +7,7 @@ export function App() {
     location.pathname === ROUTES.SIGNIN || location.pathname === ROUTES.SIGNUP;
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       {!isAuthPage && <h1>App Header</h1>}
       <Outlet />
     </div>
