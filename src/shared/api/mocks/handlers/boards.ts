@@ -1,6 +1,7 @@
 import { HttpResponse } from "msw";
 import type { ApiSchemas } from "../../";
 import { http } from "../http";
+import { verifyOrThrow } from "../session";
 
 const boards: ApiSchemas["Board"][] = [
   {
@@ -14,10 +15,12 @@ const boards: ApiSchemas["Board"][] = [
 ];
 
 export const boardsHandlers = [
-  http.get("/boards", () => {
+  http.get("/boards", async (ctx) => {
+    await verifyOrThrow(ctx.request);
     return HttpResponse.json(boards);
   }),
   http.post("/boards", async ({ request }) => {
+    await verifyOrThrow(request);
     const { name } = await request.json();
     const newBoard: ApiSchemas["Board"] = {
       id: crypto.randomUUID(),
@@ -26,7 +29,8 @@ export const boardsHandlers = [
     boards.push(newBoard);
     return HttpResponse.json(newBoard);
   }),
-  http.delete("/boards/{boardId}", ({ params }) => {
+  http.delete("/boards/{boardId}", async ({ params, request }) => {
+    await verifyOrThrow(request);
     const { boardId } = params;
     const index = boards.findIndex((board) => board.id === boardId);
     if (index === -1) {

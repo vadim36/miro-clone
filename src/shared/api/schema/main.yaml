@@ -3,6 +3,14 @@ info:
   title: Miro-like Colloborative Whiteboard API
   description: API for colloborative whiteboard application
   version: 1.0.0
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
 paths:
   /auth/signin:
     post:
@@ -11,6 +19,10 @@ paths:
   /auth/signup:
     post:
       $ref: "./endpoints/auth.yaml#/signUp"
+
+  /auth/refresh:
+    post:
+      $ref: "./endpoints/auth.yaml#/refresh"
 
   /boards:
     get:
