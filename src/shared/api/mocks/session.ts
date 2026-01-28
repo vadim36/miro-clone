@@ -11,7 +11,7 @@ const ACCESS_TOKEN_EXPIRY = "3s";
 const REFRESH_TOKEN_EXPIRY = "7d";
 
 export function createRefreshTokenCookie(refreshToken: string) {
-  return `refresh=${refreshToken}; Max-Age=604800`;
+  return `refreshToken=${refreshToken}; Max-Age=604800`;
 }
 
 export async function generateTokens(session: Session) {

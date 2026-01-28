@@ -1,7 +1,11 @@
 import { HttpResponse } from "msw";
 import type { ApiSchemas } from "../..";
 import { http } from "../http";
-import { createRefreshTokenCookie, generateTokens, verifyToken } from "../session";
+import {
+  createRefreshTokenCookie,
+  generateTokens,
+  verifyToken,
+} from "../session";
 
 const users: ApiSchemas["User"][] = [
   {
@@ -31,10 +35,10 @@ export const authHandlers = [
       email,
     };
     userPasswords.set(email, password);
-    
+
     const { accessToken, refreshToken } = await generateTokens({
       userId: newUser.id,
-      email
+      email,
     });
     users.push(newUser);
 
@@ -43,11 +47,11 @@ export const authHandlers = [
         accessToken,
         user: newUser,
       },
-      { 
+      {
         status: 201,
         headers: {
-          "Set-Cookie": createRefreshTokenCookie(refreshToken)
-        }
+          "Set-Cookie": createRefreshTokenCookie(refreshToken),
+        },
       },
     );
   }),
@@ -91,9 +95,9 @@ export const authHandlers = [
       return HttpResponse.json(
         {
           message: "Refresh was not found",
-          code: "REFRESH_TOKEN_MISSING"
+          code: "REFRESH_TOKEN_MISSING",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -105,32 +109,33 @@ export const authHandlers = [
         throw new Error("User was not found");
       }
 
-      const { accessToken, refreshToken: newRefreshToken } = await generateTokens({
-        userId: user.id,
-        email: user.email
-      });
+      const { accessToken, refreshToken: newRefreshToken } =
+        await generateTokens({
+          userId: user.id,
+          email: user.email,
+        });
 
       return HttpResponse.json(
         {
           accessToken,
-          user
+          user,
         },
         {
           status: 200,
           headers: {
-            "Set-Cookie": createRefreshTokenCookie(newRefreshToken)
-          }
-        }
+            "Set-Cookie": createRefreshTokenCookie(newRefreshToken),
+          },
+        },
       );
     } catch (error) {
       console.error("Error refreshing token", error);
       return HttpResponse.json(
         {
           message: "Wrong refresh token",
-          code: "INVALID_REFRESH_TOKEN"
+          code: "INVALID_REFRESH_TOKEN",
         },
-        { status: 401 }
-      )
+        { status: 401 },
+      );
     }
   }),
 ];

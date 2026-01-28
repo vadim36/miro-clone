@@ -1,11 +1,14 @@
-import { rqClient, type ApiSchemas } from "@/shared/api";
+import { publicRqClient, type ApiSchemas } from "@/shared/api";
 import { ROUTES } from "@/shared/model/routes";
+import { useSession } from "@/shared/model/session";
 import { useNavigate } from "react-router-dom";
 
 export function useSignIn() {
   const navigate = useNavigate();
-  const signInMutation = rqClient.useMutation("post", "/auth/signin", {
-    onSuccess() {
+  const { signin } = useSession();
+  const signInMutation = publicRqClient.useMutation("post", "/auth/signin", {
+    onSuccess(data) {
+      signin(data.accessToken);
       navigate(ROUTES.HOME);
     },
   });
