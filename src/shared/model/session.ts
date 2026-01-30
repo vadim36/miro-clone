@@ -37,10 +37,7 @@ export const useSession = createGStore(() => {
       if (!refreshTokenPromise) {
         refreshTokenPromise = publicFetchClient
           .POST("/auth/refresh")
-          .then((r) => {
-            console.log(r);
-            return r.data?.accessToken ?? null;
-          })
+          .then((r) => r.data?.accessToken ?? null)
           .then((newToken) => {
             if (newToken) {
               signin(newToken);

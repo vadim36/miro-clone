@@ -32,10 +32,7 @@ function BoardsListPage() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          const formData = new FormData(e.target as HTMLFormElement);
-          createBoardMutation.mutate({
-            body: { name: formData.get("name") as string },
-          });
+          createBoardMutation.mutate({});
         }}
       >
         <label>
@@ -45,7 +42,7 @@ function BoardsListPage() {
       </form>
 
       <ul className="flex flex-col">
-        {boardsQuery.data?.map((board) => {
+        {boardsQuery.data?.list.map((board) => {
           return (
             <Card key={board.id}>
               <CardHeader>

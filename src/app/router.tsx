@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, redirect } from "react-router-dom";
+import { createBrowserRouter, redirect } from "react-router-dom";
 import { App } from "./app";
 import { ROUTES } from "@/shared/model/routes";
 import { Providers } from "./providers";
