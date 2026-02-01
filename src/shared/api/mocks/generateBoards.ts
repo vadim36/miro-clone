@@ -31,8 +31,8 @@ export function generateNewBoard(): ApiSchemas["Board"] {
         new Date().getTime(),
       ),
     ).toISOString(),
-    isFavorite: Math.random() > 0.7
-  }
+    isFavorite: Math.random() > 0.7,
+  };
 }
 
 // Рандомный день в диапазоне ближайших 30 дней
@@ -97,7 +97,8 @@ function generateBoardName() {
     "Клиента",
   ];
 
-  const randomAdjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+  const randomAdjective =
+    adjectives[Math.floor(Math.random() * adjectives.length)];
   const randomNoun = nouns[Math.floor(Math.random() * nouns.length)];
   const randomTheme = themes[Math.floor(Math.random() * themes.length)];
 
