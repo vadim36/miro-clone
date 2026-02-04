@@ -1,6 +1,6 @@
 import { rqClient } from "@/shared/api";
-import { useInfinityScroll } from "@/shared/hooks/useInfinityScroll";
-import { useCallback, type RefCallback } from "react";
+import { useInfinityScroll } from "@/shared/lib/react";
+import { type RefCallback } from "react";
 
 export const BoardListSort = {
   createdAt: "createdAt",

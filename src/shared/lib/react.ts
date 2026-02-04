@@ -1,6 +1,6 @@
-import { useCallback, type RefCallback } from "react";
+import { useCallback, useEffect, useState, type RefCallback } from "react";
 
-export function useInfinityScroll(fetchNextPage: Function) {
+export function useInfinityScroll(fetchNextPage: () => unknown) {
   const cursorRef: RefCallback<HTMLDivElement> = useCallback(
     (el) => {
       const observer = new IntersectionObserver(
@@ -24,4 +24,15 @@ export function useInfinityScroll(fetchNextPage: Function) {
   );
 
   return cursorRef;
+}
+
+export function useDebouncedValue<T>(data: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(data);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedValue(data), delay);
+    return () => clearTimeout(timer);
+  }, [data, delay]);
+
+  return debouncedValue;
 }
