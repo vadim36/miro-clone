@@ -1,5 +1,6 @@
 import { rqClient } from "@/shared/api";
 import { useInfinityScroll } from "@/shared/lib/react";
+import { keepPreviousData } from "@tanstack/react-query";
 import { type RefCallback } from "react";
 
 export const BoardListSort = {
@@ -46,6 +47,7 @@ export function useBoardsList({
             ? Number(previosPageParams) + 1
             : null;
         },
+        placeholderData: keepPreviousData,
       },
     );
 

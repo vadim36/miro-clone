@@ -28,6 +28,7 @@
     "lucide-react": "^0.563.0",
     "openapi-fetch": "^0.15.0",
     "openapi-react-query": "^0.5.1",
+    "radix-ui": "^1.4.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.71.1",

@@ -6,6 +6,8 @@ export const ROUTES = {
   SIGNUP: "/signup",
   BOARDS: "/boards",
   BOARD: "/boards/:boardId",
+  FAVORITE_BOARDS: "/boards/favorite",
+  RECENT_BOARDS: "/boards/recent",
 } as const;
 
 export type PathParams = {
