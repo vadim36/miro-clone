@@ -7,17 +7,22 @@ export function BoardsListLayout({
   filters,
   children,
   sidebar,
+  templates,
 }: {
   header: React.ReactNode;
   filters?: React.ReactNode;
   children?: React.ReactNode;
   sidebar?: React.ReactNode;
+  templates?: React.ReactNode;
 }) {
   return (
     <div className="container mx-auto p-4 flex flex-col gap-6">
       <div className="flex gap-4 md:flex-row flex-col">
         {sidebar}
         <div className="flex-1">
+          {templates && (
+            <div className="rounded-mg bg-gray-100 p-4 mb-7">{templates}</div>
+          )}
           {header}
           {filters}
           <div className="mt-6">{children}</div>
@@ -37,8 +42,8 @@ export function BoardsListLayoutHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex justify-between items-center mb-6">
-      <div>
+    <div className="flex items-center gap-5 mb-6">
+      <div className="flex-1">
         <h1 className="text-2xl font-bold mb-6">{title}</h1>
         {description && <p className="text-color-500">{description}</p>}
       </div>
