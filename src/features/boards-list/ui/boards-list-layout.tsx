@@ -16,7 +16,7 @@ export function BoardsListLayout({
   templates?: React.ReactNode;
 }) {
   return (
-    <div className="container mx-auto p-4 flex flex-col gap-6">
+    <div className="container mx-auto p-4 pt-8 flex flex-col gap-6">
       <div className="flex gap-4 md:flex-row flex-col">
         {sidebar}
         <div className="flex-1">
