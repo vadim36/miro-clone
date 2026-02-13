@@ -17,9 +17,9 @@ type Node = StickerNode;
 export function useNodes() {
   const [nodes, setNodes] = useState<Node[]>([
     {
-      id: "1",
+      id: crypto.randomUUID(),
       type: "sticker",
-      text: "Hello useNodes",
+      text: "Default",
       x: 100,
       y: 100,
     },

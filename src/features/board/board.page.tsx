@@ -1,14 +1,15 @@
 import { Button } from "@/shared/ui/kit/button";
 import { ArrowRightIcon, StickerIcon } from "lucide-react";
 import { useNodes } from "./nodes";
-import { useBoardViewState } from "./view-state";
+import { useViewModel } from "./view-model";
 import { useCanvasRect } from "./use-canvas-rect";
 import { type Ref } from "react";
 import { useLayoutFocus } from "./use-layout-focus";
+import clsx from "clsx";
 
 function Board() {
   const { nodes, addSticker } = useNodes();
-  const { viewState, goToIdle, goToAddSticker } = useBoardViewState();
+  const viewModel = useViewModel();
   const { canvasRef, canvasRect } = useCanvasRect();
   const focusLayoutRef = useLayoutFocus();
 
@@ -16,11 +17,11 @@ function Board() {
     <Layout
       ref={focusLayoutRef}
       onKeyDown={(e) => {
-        if (viewState.type === "add-sticker" && e.key === "Escape") {
-          goToIdle();
+        if (viewModel.viewState.type === "add-sticker" && e.key === "Escape") {
+          viewModel.goToIdle();
         }
-        if (viewState.type === "idle" && e.key === "s") {
-          goToAddSticker();
+        if (viewModel.viewState.type === "idle" && e.key === "s") {
+          viewModel.goToAddSticker();
         }
       }}
     >
@@ -28,28 +29,43 @@ function Board() {
       <Canvas
         ref={canvasRef}
         onClick={(e) => {
-          if (viewState.type === "add-sticker" && canvasRect) {
+          if (viewModel.viewState.type === "add-sticker" && canvasRect) {
             addSticker({
               text: "Default",
               x: e.clientX - canvasRect.x,
               y: e.clientY - canvasRect.y,
             });
-            goToIdle();
+            viewModel.goToIdle();
           }
         }}
       >
         {nodes.map((node) => (
-          <Sticker text={node.text} x={node.x} y={node.y} />
+          <Sticker 
+            key={node.id}
+            text={node.text} 
+            x={node.x} 
+            y={node.y}
+            selected={viewModel.viewState.type === "idle" && viewModel.viewState.selectedIds.has(node.id)}
+            onClick={(e) => {
+              if (viewModel.viewState.type === "idle") {
+                if (e.ctrlKey || e.shiftKey) {
+                  viewModel.selection([node.id], "toggle");
+                } else {
+                  viewModel.selection([node.id], "replace");
+                }
+              }
+            }}  
+          />
         ))}
       </Canvas>
       <Actions>
         <ActionsButton
-          isActive={viewState.type === "add-sticker"}
+          isActive={viewModel.viewState.type === "add-sticker"}
           onClick={() => {
-            if (viewState.type === "add-sticker") {
-              goToIdle();
+            if (viewModel.viewState.type === "add-sticker") {
+              viewModel.goToIdle();
             } else {
-              goToAddSticker();
+              viewModel.goToAddSticker();
             }
           }}
         >
@@ -98,14 +114,30 @@ function Canvas({
   );
 }
 
-function Sticker({ text, x, y }: { text: string; x: number; y: number }) {
+function Sticker({
+  text,
+  x,
+  y,
+  onClick,
+  selected
+}: {
+  text: string;
+  x: number;
+  y: number;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  selected: boolean;
+}) {
   return (
-    <div
-      className="absolute bg-yellow-300 py-4 shadow-md rounded-xs"
+    <button
+      className={clsx(
+        "absolute bg-yellow-300 py-4 shadow-md rounded-xs",
+        selected && "outline outline-2 outline-blue-500"  
+      )}
       style={{ transform: `translate(${x}px, ${y}px)` }}
+      onClick={onClick}
     >
       {text}
-    </div>
+    </button>
   );
 }
 
