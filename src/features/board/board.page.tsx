@@ -1,21 +1,24 @@
 import { Button } from "@/shared/ui/kit/button";
 import { ArrowRightIcon, StickerIcon } from "lucide-react";
 import { useNodes } from "./model/nodes";
-import { useViewModel, useViewState } from "./view-model/use-view-model";
+import { useViewModel } from "./view-model/use-view-model";
 import { useCanvasRect } from "./hooks/use-canvas-rect";
 import { type Ref } from "react";
 import { useLayoutFocus } from "./hooks/use-layout-focus";
 import clsx from "clsx";
+import type { Rect } from "./domain/rect";
+import { useWindowEvents } from "./hooks/use-window-events";
 
 function Board() {
   const { canvasRef, canvasRect } = useCanvasRect();
   const focusLayoutRef = useLayoutFocus();
 
   const viewModel = useViewModel({
-    viewStateModel: useViewState(),
     nodesModel: useNodes(),
     canvasRect,
   });
+
+  useWindowEvents(viewModel);
 
   return (
     <Layout ref={focusLayoutRef} onKeyDown={viewModel.layout?.onKeyDown}>
@@ -37,6 +40,9 @@ function Board() {
           />
         ))}
       </Canvas>
+      {viewModel.selectionWindow && (
+        <SelectionWindow {...viewModel.selectionWindow} />
+      )}
       <Actions>
         <ActionsButton
           isActive={viewModel.actions?.addSticker?.isActive}
@@ -68,7 +74,7 @@ function Layout({
 
 function Dots() {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[16px_16px]"></div>
   );
 }
 
@@ -123,13 +129,26 @@ function Sticker({
     <button
       className={clsx(
         "absolute bg-yellow-300 py-4 shadow-md rounded-xs",
-        selected && "outline outline-2 outline-blue-500",
+        selected && "outline-2 outline-blue-500",
       )}
       style={{ transform: `translate(${x}px, ${y}px)` }}
       onClick={onClick}
     >
       {text}
     </button>
+  );
+}
+
+function SelectionWindow({ width, height, x, y }: Rect) {
+  return (
+    <div
+      className="absolute inset-0 bg-blue-500/30 border-2 border-blue-500"
+      style={{
+        transform: `translate(${x}px, ${y}px)`,
+        width,
+        height,
+      }}
+    ></div>
   );
 }
 
