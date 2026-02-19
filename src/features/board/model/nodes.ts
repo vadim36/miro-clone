@@ -36,9 +36,14 @@ export function useNodes() {
     ]);
   }
 
+  function deleteNodes(ids: string[]) {
+    setNodes((prev) => prev.filter((node) => !ids.includes(node.id)));
+  }
+
   return {
     nodes,
     addSticker,
+    deleteNodes,
   };
 }
 

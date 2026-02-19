@@ -14,14 +14,17 @@ import { Sticker } from "./ui/sticker";
 import { SelectionWindow } from "./ui/selection-window";
 import { Actions } from "./ui/actions";
 import { ActionsButton } from "./ui/action-buttons";
+import { useNodesDimensions } from "./hooks/use-nodes-dimensions";
 
 function Board() {
   const { canvasRef, canvasRect } = useCanvasRect();
   const focusLayoutRef = useLayoutFocus();
+  const { nodeRef, nodesDimensions } = useNodesDimensions();
 
   const viewModel = useViewModel({
     nodesModel: useNodes(),
     canvasRect,
+    nodesDimensions,
   });
 
   useWindowEvents(viewModel);
@@ -37,6 +40,8 @@ function Board() {
         />
         {viewModel.nodes.map((node) => (
           <Sticker
+            id={node.id}
+            ref={nodeRef}
             key={node.id}
             text={node.text}
             x={node.x}

@@ -1,5 +1,10 @@
 import type { Point } from "../../domain/point";
-import { createRectFromPoints, isPointInRect } from "../../domain/rect";
+import {
+  createRectFromDimensions,
+  createRectFromPoints,
+  isRectIntersecting,
+  type Rect,
+} from "../../domain/rect";
 import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import { selectItems, type Selection } from "../../domain/selection";
 import type { ViewModelParams } from "../view-model-params";
@@ -17,25 +22,36 @@ export function useSelectionWindowViewModel({
   setViewState,
   nodesModel,
   canvasRect,
+  nodesDimensions,
 }: ViewModelParams) {
+  function getNodes(viewState: SelectionWindowViewState, rect: Rect) {
+    return nodesModel.nodes.map((node) => {
+      const nodeDimensions = nodesDimensions[node.id];
+      const nodeRect = createRectFromDimensions(node, nodeDimensions);
+
+      return {
+        ...node,
+        isSelected:
+          isRectIntersecting(nodeRect, rect) ||
+          viewState.initialSelectedIds.has(node.id),
+      };
+    });
+  }
+
   return (selectionWindowViewState: SelectionWindowViewState): ViewModel => {
     const rect = createRectFromPoints(
       selectionWindowViewState.startPoint,
       selectionWindowViewState.endPoint,
     );
+    const nodes = getNodes(selectionWindowViewState, rect);
 
     return {
       selectionWindow: rect,
-      nodes: nodesModel.nodes.map((node) => ({
-        ...node,
-        isSelected:
-          isPointInRect(node, rect) ||
-          selectionWindowViewState.initialSelectedIds.has(node.id),
-      })),
+      nodes,
       window: {
         onMouseUp: () => {
-          const nodesIdsInRect = nodesModel.nodes
-            .filter((node) => isPointInRect(node, rect))
+          const nodesIdsInRect = nodes
+            .filter((node) => node.isSelected)
             .map((node) => node.id);
 
           setViewState(

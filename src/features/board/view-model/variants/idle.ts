@@ -35,12 +35,27 @@ export function useIdleViewModel({
     });
   }
 
+  function deleteSelected(idleViewState: IdleViewState) {
+    if (idleViewState.selectedIds.size > 0) {
+      const ids = Array.from(idleViewState.selectedIds);
+      nodesModel.deleteNodes(ids);
+      setViewState({
+        ...idleViewState,
+        selectedIds: new Set(),
+      });
+    }
+  }
+
   return (idleViewState: IdleViewState): ViewModel => {
     return {
       layout: {
         onKeyDown: (e) => {
           if (e.key === "s") {
             setViewState(goToAddSticker());
+          }
+
+          if (e.key === "Delete" || e.key === "Bakspace") {
+            deleteSelected(idleViewState);
           }
         },
       },
