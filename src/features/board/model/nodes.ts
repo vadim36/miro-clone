@@ -40,10 +40,26 @@ export function useNodes() {
     setNodes((prev) => prev.filter((node) => !ids.includes(node.id)));
   }
 
+  function updateSticker(id: string, text: string) {
+    setNodes((prev) =>
+      prev.map((node) => {
+        if (node.id === id) {
+          return {
+            ...node,
+            text: text,
+          };
+        }
+
+        return node;
+      }),
+    );
+  }
+
   return {
     nodes,
     addSticker,
     deleteNodes,
+    updateSticker,
   };
 }
 

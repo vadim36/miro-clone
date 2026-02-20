@@ -6,30 +6,43 @@ export function Sticker({
   x,
   y,
   onClick,
-  selected,
+  isSelected,
   ref,
   id,
+  isEditing,
+  onTextChange,
 }: {
   text: string;
   x: number;
   y: number;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  selected?: boolean;
+  isSelected?: boolean;
   ref?: Ref<HTMLButtonElement>;
   id: string;
+  isEditing?: boolean;
+  onTextChange?: (text: string) => void;
 }) {
   return (
     <button
       data-id={id}
       className={clsx(
         "absolute bg-yellow-300 py-4 shadow-md rounded-xs",
-        selected && "outline-2 outline-blue-500",
+        isSelected && "outline-2 outline-blue-500",
       )}
       style={{ transform: `translate(${x}px, ${y}px)` }}
       onClick={onClick}
       ref={ref}
     >
-      {text}
+      {isEditing ? (
+        <input
+          value={text}
+          className="size-full"
+          autoFocus
+          onChange={(e) => onTextChange?.(e.target.value)}
+        />
+      ) : (
+        text
+      )}
     </button>
   );
 }

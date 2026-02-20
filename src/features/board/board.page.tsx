@@ -39,16 +39,7 @@ function Board() {
           onMouseUp={viewModel.overlay?.onMouseUp}
         />
         {viewModel.nodes.map((node) => (
-          <Sticker
-            id={node.id}
-            ref={nodeRef}
-            key={node.id}
-            text={node.text}
-            x={node.x}
-            y={node.y}
-            selected={node.isSelected}
-            onClick={node.onClick}
-          />
+          <Sticker ref={nodeRef} key={node.id} {...node} />
         ))}
       </Canvas>
       {viewModel.selectionWindow && (

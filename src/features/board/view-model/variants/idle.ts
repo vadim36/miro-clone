@@ -8,6 +8,7 @@ import {
 import type { ViewModelParams } from "../view-model-params";
 import type { ViewModel } from "../view-model-type";
 import { goToAddSticker } from "./add-sticker";
+import { goToEditSticker } from "./edit-sticker";
 import { goToSelectionWindow } from "./selection-window";
 
 export type IdleViewState = {
@@ -46,34 +47,54 @@ export function useIdleViewModel({
     }
   }
 
-  return (idleViewState: IdleViewState): ViewModel => {
+  return (viewState: IdleViewState): ViewModel => {
     return {
       layout: {
         onKeyDown: (e) => {
+          if (
+            !e.altKey &&
+            !e.shiftKey &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            viewState.selectedIds.size === 1
+          ) {
+            const [id] = viewState.selectedIds.values();
+            return setViewState(goToEditSticker(id));
+          }
+
           if (e.key === "s") {
             setViewState(goToAddSticker());
           }
 
           if (e.key === "Delete" || e.key === "Bakspace") {
-            deleteSelected(idleViewState);
+            deleteSelected(viewState);
           }
         },
       },
       nodes: nodesModel.nodes.map((node) => ({
         ...node,
-        isSelected: idleViewState.selectedIds.has(node.id),
+        isSelected: viewState.selectedIds.has(node.id),
         onClick: (e) => {
+          if (
+            viewState.selectedIds.size === 1 &&
+            viewState.selectedIds.has(node.id) &&
+            !e.ctrlKey &&
+            !e.shiftKey
+          ) {
+            return setViewState(goToEditSticker(node.id));
+          }
+
           if (e.ctrlKey || e.shiftKey) {
-            select(idleViewState, [node.id], "toggle");
+            select(viewState, [node.id], "toggle");
           } else {
-            select(idleViewState, [node.id], "replace");
+            select(viewState, [node.id], "replace");
           }
         },
       })),
       overlay: {
         onMouseDown: (e) => {
           setViewState({
-            ...idleViewState,
+            ...viewState,
             mouseDown: pointOnScreenToCanvas(
               {
                 x: e.clientX,
@@ -84,21 +105,17 @@ export function useIdleViewModel({
           });
         },
         onMouseUp: () => {
-          if (idleViewState.mouseDown) {
+          if (viewState.mouseDown) {
             setViewState({
-              ...idleViewState,
-              selectedIds: selectItems(
-                idleViewState.selectedIds,
-                [],
-                "replace",
-              ),
+              ...viewState,
+              selectedIds: selectItems(viewState.selectedIds, [], "replace"),
             });
           }
         },
       },
       window: {
         onMouseMove: (e) => {
-          if (idleViewState.mouseDown) {
+          if (viewState.mouseDown) {
             const currentPoint = pointOnScreenToCanvas(
               {
                 x: e.clientX,
@@ -107,13 +124,13 @@ export function useIdleViewModel({
               canvasRect,
             );
 
-            if (distanceFromPoints(idleViewState.mouseDown, currentPoint) > 5) {
+            if (distanceFromPoints(viewState.mouseDown, currentPoint) > 5) {
               setViewState(
                 goToSelectionWindow({
-                  startPoint: idleViewState.mouseDown,
+                  startPoint: viewState.mouseDown,
                   endPoint: currentPoint,
                   initialSelectedIds: e.shiftKey
-                    ? idleViewState.selectedIds
+                    ? viewState.selectedIds
                     : undefined,
                 }),
               );
@@ -122,7 +139,7 @@ export function useIdleViewModel({
         },
         onMouseUp: () => {
           setViewState({
-            ...idleViewState,
+            ...viewState,
             mouseDown: undefined,
           });
         },

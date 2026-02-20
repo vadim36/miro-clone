@@ -38,12 +38,9 @@ export function useSelectionWindowViewModel({
     });
   }
 
-  return (selectionWindowViewState: SelectionWindowViewState): ViewModel => {
-    const rect = createRectFromPoints(
-      selectionWindowViewState.startPoint,
-      selectionWindowViewState.endPoint,
-    );
-    const nodes = getNodes(selectionWindowViewState, rect);
+  return (viewState: SelectionWindowViewState): ViewModel => {
+    const rect = createRectFromPoints(viewState.startPoint, viewState.endPoint);
+    const nodes = getNodes(viewState, rect);
 
     return {
       selectionWindow: rect,
@@ -57,7 +54,7 @@ export function useSelectionWindowViewModel({
           setViewState(
             goToIdle({
               selectedIds: selectItems(
-                selectionWindowViewState.initialSelectedIds,
+                viewState.initialSelectedIds,
                 nodesIdsInRect,
                 "add",
               ),
@@ -73,7 +70,7 @@ export function useSelectionWindowViewModel({
             canvasRect,
           );
           setViewState({
-            ...selectionWindowViewState,
+            ...viewState,
             endPoint: currentPoint,
           });
         },

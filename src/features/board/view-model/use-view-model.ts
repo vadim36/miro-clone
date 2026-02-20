@@ -14,11 +14,16 @@ import {
   useSelectionWindowViewModel,
   type SelectionWindowViewState,
 } from "./variants/selection-window";
+import {
+  useEditStickerViewModel,
+  type EditStickerViewState,
+} from "./variants/edit-sticker";
 
 export type ViewState =
   | AddStickerViewState
   | IdleViewState
-  | SelectionWindowViewState;
+  | SelectionWindowViewState
+  | EditStickerViewState;
 
 export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const [viewState, setViewState] = useState<ViewState>(() => goToIdle());
@@ -33,6 +38,7 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const addStickerViewModel = useAddStickerViewModel(newParams);
   const idleViewModel = useIdleViewModel(newParams);
   const selectionWindowModel = useSelectionWindowViewModel(newParams);
+  const editStickerViewModel = useEditStickerViewModel(newParams);
 
   switch (viewState.type) {
     case "add-sticker":
@@ -40,6 +46,9 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       break;
     case "selection-window":
       viewModel = selectionWindowModel(viewState);
+      break;
+    case "edit-sticker":
+      viewModel = editStickerViewModel(viewState);
       break;
     case "idle":
       viewModel = idleViewModel(viewState);
