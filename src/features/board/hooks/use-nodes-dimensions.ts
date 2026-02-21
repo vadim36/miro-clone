@@ -35,7 +35,7 @@ export function useNodesDimensions() {
 
         setNodesDimensions((prev) => ({
           ...prev,
-          nodesToUpdate,
+          ...nodesToUpdate,
         }));
       });
     }

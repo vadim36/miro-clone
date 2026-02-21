@@ -34,10 +34,6 @@ export function useEditStickerViewModel({
     layout: {
       onKeyDown: (e) => {
         if (e.key === "Escape") {
-          setViewState(goToIdle());
-        }
-
-        if (e.key === "Enter") {
           if (viewState.newText) {
             nodesModel.updateSticker(viewState.stickerId, viewState.newText);
           }
