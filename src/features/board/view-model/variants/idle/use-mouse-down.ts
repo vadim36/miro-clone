@@ -7,16 +7,53 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
     e: React.MouseEvent<HTMLDivElement>,
     viewState: IdleViewState,
   ) {
+    const point = pointOnScreenToCanvas(
+      {
+        x: e.clientX,
+        y: e.clientY,
+      },
+      canvasRect,
+    );
+
     setViewState({
       ...viewState,
-      mouseDown: pointOnScreenToCanvas(
-        {
-          x: e.clientX,
-          y: e.clientY,
-        },
-        canvasRect,
-      ),
+      mouseDown: {
+        type: "overlay",
+        x: point.x,
+        y: point.y,
+      },
     });
+  }
+
+  function handleNodeMouseDown(
+    e: React.MouseEvent<HTMLButtonElement>,
+    viewState: IdleViewState,
+    nodeId: string,
+  ) {
+    const point = pointOnScreenToCanvas(
+      {
+        x: e.clientX,
+        y: e.clientY,
+      },
+      canvasRect,
+    );
+
+    setViewState({
+      ...viewState,
+      mouseDown: {
+        type: "node",
+        x: point.x,
+        y: point.y,
+        nodeId,
+      },
+    });
+  }
+
+  function getIsStickerMouseDown(viewState: IdleViewState, nodeId: string) {
+    return (
+      viewState.mouseDown?.type === "node" &&
+      viewState.mouseDown.nodeId === nodeId
+    );
   }
 
   function handleWindowMouseUp(viewState: IdleViewState) {
@@ -29,5 +66,7 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
   return {
     handleOverlayMouseDown,
     handleWindowMouseUp,
+    handleNodeMouseDown,
+    getIsStickerMouseDown,
   };
 }

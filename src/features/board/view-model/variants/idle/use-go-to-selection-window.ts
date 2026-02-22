@@ -9,7 +9,7 @@ export function useGoToSelectionWindow({
   canvasRect,
 }: ViewModelParams) {
   function handleWindowMouseMove(e: MouseEvent, viewState: IdleViewState) {
-    if (viewState.mouseDown) {
+    if (viewState.mouseDown && viewState.mouseDown.type === "overlay") {
       const currentPoint = pointOnScreenToCanvas(
         {
           x: e.clientX,

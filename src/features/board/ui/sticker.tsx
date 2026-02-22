@@ -11,6 +11,8 @@ export function Sticker({
   id,
   isEditing,
   onTextChange,
+  onMouseDown,
+  onMouseUp,
 }: {
   text: string;
   x: number;
@@ -21,6 +23,8 @@ export function Sticker({
   id: string;
   isEditing?: boolean;
   onTextChange?: (text: string) => void;
+  onMouseDown?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onMouseUp?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <button
@@ -32,6 +36,8 @@ export function Sticker({
       style={{ transform: `translate(${x}px, ${y}px)` }}
       onClick={onClick}
       ref={ref}
+      onMouseDown={onMouseDown}
+      onMouseUp={onMouseUp}
     >
       <TextAreaAutoSize
         isEditing={isEditing ?? false}

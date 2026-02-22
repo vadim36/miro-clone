@@ -55,11 +55,33 @@ export function useNodes() {
     );
   }
 
+  function updateNodePosition(
+    positions: { id: string; x: number; y: number }[],
+  ) {
+    const recordPositions = Object.fromEntries(
+      positions.map((position) => [
+        position.id,
+        { x: position.x, y: position.y },
+      ]),
+    );
+
+    setNodes((prevNodes) =>
+      prevNodes.map((node) => {
+        const newPosition = recordPositions[node.id];
+        if (newPosition) {
+          return { ...node, x: newPosition.x, y: newPosition.y };
+        }
+        return node;
+      }),
+    );
+  }
+
   return {
     nodes,
     addSticker,
     deleteNodes,
     updateSticker,
+    updateNodePosition,
   };
 }
 

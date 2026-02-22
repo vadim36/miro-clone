@@ -4,6 +4,7 @@ import type { ViewModel } from "../../view-model-type";
 import { useDeleteSelected } from "./use-delete-selected";
 import { useGoToAddSticker } from "./use-go-to-add-sticker";
 import { useGoToEditSticker } from "./use-go-to-edit-sticker";
+import { useGoToNodesDragging } from "./use-go-to-nodes-dragging";
 import { useGoToSelectionWindow } from "./use-go-to-selection-window";
 import { useMouseDown } from "./use-mouse-down";
 import { useSelection } from "./use-selection";
@@ -11,10 +12,18 @@ import { useSelection } from "./use-selection";
 export type IdleViewState = {
   type: "idle";
   selectedIds: Set<string>;
-  mouseDown?: {
-    x: number;
-    y: number;
-  };
+  mouseDown?:
+    | {
+        type: "overlay";
+        x: number;
+        y: number;
+      }
+    | {
+        type: "node";
+        x: number;
+        y: number;
+        nodeId: string;
+      };
 };
 
 export function useIdleViewModel(params: ViewModelParams) {
@@ -26,13 +35,12 @@ export function useIdleViewModel(params: ViewModelParams) {
   const goToAddSticker = useGoToAddSticker(params);
   const mouseDown = useMouseDown(params);
   const goToSelectionWindow = useGoToSelectionWindow(params);
+  const goToNodesDragging = useGoToNodesDragging(params);
 
   return (viewState: IdleViewState): ViewModel => {
     return {
       layout: {
         onKeyDown: (e) => {
-          const { preventNext } = goToEditSticker.handleKeyDown(e, viewState);
-          if (preventNext) return;
           goToAddSticker.handleKeyDown(e);
           deletionSelected.handleKeyDown(e, viewState);
         },
@@ -40,7 +48,11 @@ export function useIdleViewModel(params: ViewModelParams) {
       nodes: nodesModel.nodes.map((node) => ({
         ...node,
         isSelected: selection.isSelected(viewState, node.id),
-        onClick: (e) => {
+        onMouseDown: (e) =>
+          mouseDown.handleNodeMouseDown(e, viewState, node.id),
+        onMouseUp: (e) => {
+          if (!mouseDown.getIsStickerMouseDown(viewState, node.id)) return;
+
           const { preventNext } = goToEditSticker.handleNodeClick(
             e,
             viewState,
@@ -58,8 +70,10 @@ export function useIdleViewModel(params: ViewModelParams) {
         onMouseUp: () => selection.handleOverlayMouseUp(viewState),
       },
       window: {
-        onMouseMove: (e) =>
-          goToSelectionWindow.handleWindowMouseMove(e, viewState),
+        onMouseMove: (e) => {
+          goToNodesDragging.handleNodeMouseMove(e, viewState);
+          goToSelectionWindow.handleWindowMouseMove(e, viewState);
+        },
         onMouseUp: () => mouseDown.handleWindowMouseUp(viewState),
       },
       actions: {
