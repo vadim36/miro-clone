@@ -1,3 +1,4 @@
+import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import type { ViewModelParams } from "../view-model-params";
 import type { ViewModel } from "../view-model-type";
 import { goToIdle } from "./idle";
@@ -10,6 +11,7 @@ export function useAddStickerViewModel({
   nodesModel,
   setViewState,
   canvasRect,
+  windowPositionModel,
 }: ViewModelParams) {
   return (): ViewModel => ({
     nodes: nodesModel.nodes,
@@ -25,8 +27,11 @@ export function useAddStickerViewModel({
         if (canvasRect) {
           nodesModel.addSticker({
             text: "Default",
-            x: e.clientX - canvasRect.x,
-            y: e.clientY - canvasRect.y,
+            ...pointOnScreenToCanvas(
+              { x: e.clientX, y: e.clientY },
+              windowPositionModel.position,
+              canvasRect,
+            ),
           });
           setViewState(goToIdle());
         }

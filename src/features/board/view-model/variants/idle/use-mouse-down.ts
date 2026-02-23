@@ -2,7 +2,11 @@ import { pointOnScreenToCanvas } from "@/features/board/domain/screen-to-canvas"
 import type { IdleViewState } from ".";
 import type { ViewModelParams } from "../../view-model-params";
 
-export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
+export function useMouseDown({
+  setViewState,
+  canvasRect,
+  windowPositionModel,
+}: ViewModelParams) {
   function handleOverlayMouseDown(
     e: React.MouseEvent<HTMLDivElement>,
     viewState: IdleViewState,
@@ -12,6 +16,7 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
         x: e.clientX,
         y: e.clientY,
       },
+      windowPositionModel.position,
       canvasRect,
     );
 
@@ -21,6 +26,7 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
         type: "overlay",
         x: point.x,
         y: point.y,
+        isRightClick: e.button === 2,
       },
     });
   }
@@ -35,6 +41,7 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
         x: e.clientX,
         y: e.clientY,
       },
+      windowPositionModel.position,
       canvasRect,
     );
 
@@ -45,6 +52,7 @@ export function useMouseDown({ setViewState, canvasRect }: ViewModelParams) {
         x: point.x,
         y: point.y,
         nodeId,
+        isRightClick: e.button === 2,
       },
     });
   }

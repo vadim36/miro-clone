@@ -7,14 +7,20 @@ import { goToNodesDragging } from "../nodes-dragging";
 export function useGoToNodesDragging({
   setViewState,
   canvasRect,
+  windowPositionModel,
 }: ViewModelParams) {
   function handleNodeMouseMove(e: MouseEvent, viewState: IdleViewState) {
-    if (viewState.mouseDown && viewState.mouseDown.type === "node") {
+    if (
+      viewState.mouseDown &&
+      viewState.mouseDown.type === "node" &&
+      !viewState.mouseDown.isRightClick
+    ) {
       const currentPoint = pointOnScreenToCanvas(
         {
           x: e.clientX,
           y: e.clientY,
         },
+        windowPositionModel.position,
         canvasRect,
       );
 

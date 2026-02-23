@@ -15,16 +15,19 @@ import { SelectionWindow } from "./ui/selection-window";
 import { Actions } from "./ui/actions";
 import { ActionsButton } from "./ui/action-buttons";
 import { useNodesDimensions } from "./hooks/use-nodes-dimensions";
+import { useWindowPositionModel } from "./model/window-position";
 
 function Board() {
   const { canvasRef, canvasRect } = useCanvasRect();
   const focusLayoutRef = useLayoutFocus();
   const { nodeRef, nodesDimensions } = useNodesDimensions();
+  const windowPositionModel = useWindowPositionModel();
 
   const viewModel = useViewModel({
     nodesModel: useNodes(),
     canvasRect,
     nodesDimensions,
+    windowPositionModel,
   });
 
   useWindowEvents(viewModel);
@@ -32,19 +35,27 @@ function Board() {
   return (
     <Layout ref={focusLayoutRef} onKeyDown={viewModel.layout?.onKeyDown}>
       <Dots />
-      <Canvas ref={canvasRef} onClick={viewModel.canvas?.onClick}>
-        <Overlay
-          onClick={viewModel.overlay?.onClick}
-          onMouseDown={viewModel.overlay?.onMouseDown}
-          onMouseUp={viewModel.overlay?.onMouseUp}
-        />
+      <Canvas
+        ref={canvasRef}
+        overlay={
+          <Overlay
+            onClick={viewModel.overlay?.onClick}
+            onMouseDown={viewModel.overlay?.onMouseDown}
+            onMouseUp={viewModel.overlay?.onMouseUp}
+          />
+        }
+        onClick={viewModel.canvas?.onClick}
+        windowPosition={
+          viewModel.windowPosition ?? windowPositionModel.position
+        }
+      >
         {viewModel.nodes.map((node) => (
           <Sticker ref={nodeRef} key={node.id} {...node} />
         ))}
+        {viewModel.selectionWindow && (
+          <SelectionWindow {...viewModel.selectionWindow} />
+        )}
       </Canvas>
-      {viewModel.selectionWindow && (
-        <SelectionWindow {...viewModel.selectionWindow} />
-      )}
       <Actions>
         <ActionsButton
           isActive={viewModel.actions?.addSticker?.isActive}

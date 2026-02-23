@@ -7,14 +7,20 @@ import { goToSelectionWindow } from "../selection-window";
 export function useGoToSelectionWindow({
   setViewState,
   canvasRect,
+  windowPositionModel,
 }: ViewModelParams) {
   function handleWindowMouseMove(e: MouseEvent, viewState: IdleViewState) {
-    if (viewState.mouseDown && viewState.mouseDown.type === "overlay") {
+    if (
+      viewState.mouseDown &&
+      viewState.mouseDown.type === "overlay" &&
+      !viewState.mouseDown.isRightClick
+    ) {
       const currentPoint = pointOnScreenToCanvas(
         {
           x: e.clientX,
           y: e.clientY,
         },
+        windowPositionModel.position,
         canvasRect,
       );
 

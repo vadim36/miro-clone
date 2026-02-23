@@ -22,13 +22,18 @@ import {
   useNodesDraggingViewModel,
   type NodesDraggingViewState,
 } from "./variants/nodes-dragging";
+import {
+  useWindowDraggingViewModel,
+  type WindowDraggingViewState,
+} from "./variants/window-dragging";
 
 export type ViewState =
   | AddStickerViewState
   | IdleViewState
   | SelectionWindowViewState
   | EditStickerViewState
-  | NodesDraggingViewState;
+  | NodesDraggingViewState
+  | WindowDraggingViewState;
 
 export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const [viewState, setViewState] = useState<ViewState>(() => goToIdle());
@@ -45,6 +50,7 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const selectionWindowModel = useSelectionWindowViewModel(newParams);
   const editStickerViewModel = useEditStickerViewModel(newParams);
   const nodesDraggingViewModel = useNodesDraggingViewModel(newParams);
+  const windowDraggingViewModel = useWindowDraggingViewModel(newParams);
 
   switch (viewState.type) {
     case "add-sticker":
@@ -58,6 +64,9 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       break;
     case "nodes-dragging":
       viewModel = nodesDraggingViewModel(viewState);
+      break;
+    case "window-dragging":
+      viewModel = windowDraggingViewModel(viewState);
       break;
     case "idle":
       viewModel = idleViewModel(viewState);

@@ -15,6 +15,7 @@ export function useNodesDraggingViewModel({
   setViewState,
   nodesModel,
   canvasRect,
+  windowPositionModel,
 }: ViewModelParams) {
   function getNodes(viewState: NodesDraggingViewState) {
     return nodesModel.nodes.map<ViewModelNode>((node) => {
@@ -57,6 +58,7 @@ export function useNodesDraggingViewModel({
               x: e.clientX,
               y: e.clientY,
             },
+            windowPositionModel.position,
             canvasRect,
           );
 

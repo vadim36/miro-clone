@@ -23,6 +23,7 @@ export function useSelectionWindowViewModel({
   nodesModel,
   canvasRect,
   nodesDimensions,
+  windowPositionModel,
 }: ViewModelParams) {
   function getNodes(viewState: SelectionWindowViewState, rect: Rect) {
     return nodesModel.nodes.map((node) => {
@@ -67,6 +68,7 @@ export function useSelectionWindowViewModel({
               x: e.clientX,
               y: e.clientY,
             },
+            windowPositionModel.position,
             canvasRect,
           );
           setViewState({

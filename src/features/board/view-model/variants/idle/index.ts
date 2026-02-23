@@ -6,6 +6,7 @@ import { useGoToAddSticker } from "./use-go-to-add-sticker";
 import { useGoToEditSticker } from "./use-go-to-edit-sticker";
 import { useGoToNodesDragging } from "./use-go-to-nodes-dragging";
 import { useGoToSelectionWindow } from "./use-go-to-selection-window";
+import { useGoToWindowDragging } from "./use-go-to-window-dragging";
 import { useMouseDown } from "./use-mouse-down";
 import { useSelection } from "./use-selection";
 
@@ -17,12 +18,14 @@ export type IdleViewState = {
         type: "overlay";
         x: number;
         y: number;
+        isRightClick: boolean;
       }
     | {
         type: "node";
         x: number;
         y: number;
         nodeId: string;
+        isRightClick: boolean;
       };
 };
 
@@ -36,6 +39,7 @@ export function useIdleViewModel(params: ViewModelParams) {
   const mouseDown = useMouseDown(params);
   const goToSelectionWindow = useGoToSelectionWindow(params);
   const goToNodesDragging = useGoToNodesDragging(params);
+  const goToWindowDragging = useGoToWindowDragging(params);
 
   return (viewState: IdleViewState): ViewModel => {
     return {
@@ -73,6 +77,7 @@ export function useIdleViewModel(params: ViewModelParams) {
         onMouseMove: (e) => {
           goToNodesDragging.handleNodeMouseMove(e, viewState);
           goToSelectionWindow.handleWindowMouseMove(e, viewState);
+          goToWindowDragging.handleMouseMove(e, viewState);
         },
         onMouseUp: () => mouseDown.handleWindowMouseUp(viewState),
       },
