@@ -35,7 +35,10 @@ export function TemplatesGallery({ className }: { className?: string }) {
     <ScrollArea>
       <div className={cn("flex gap-4", className)}>
         {templates.map((template) => (
-          <div className="group rounded-lg hover:border-primary relative cursor-pointer border p-4 transition-colors">
+          <div
+            className="group rounded-lg hover:border-primary relative cursor-pointer border p-4 transition-colors"
+            key={template.id}
+          >
             <div className="aspect-video mb-4 bg-gray-600 text-gray-300 p-2 rounded-md overflow-hidden text-nowrap">
               <img
                 src={template.thumbnail}

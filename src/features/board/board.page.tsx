@@ -5,17 +5,18 @@ import { useViewModel } from "./view-model/use-view-model";
 import { useCanvasRect } from "./hooks/use-canvas-rect";
 import { useLayoutFocus } from "./hooks/use-layout-focus";
 import { useWindowEvents } from "./hooks/use-window-events";
+import { useNodesDimensions } from "./hooks/use-nodes-dimensions";
+import { useWindowPositionModel } from "./model/window-position";
 
 import { Layout } from "./ui/layout";
 import { Dots } from "./ui/dots";
 import { Overlay } from "./ui/overlay";
 import { Canvas } from "./ui/canvas";
-import { Sticker } from "./ui/sticker";
+import { Sticker } from "./ui/nodes/sticker";
 import { SelectionWindow } from "./ui/selection-window";
 import { Actions } from "./ui/actions";
 import { ActionsButton } from "./ui/action-buttons";
-import { useNodesDimensions } from "./hooks/use-nodes-dimensions";
-import { useWindowPositionModel } from "./model/window-position";
+import { Arrow } from "./ui/nodes/arrow";
 
 function Board() {
   const { canvasRef, canvasRect } = useCanvasRect();
@@ -53,6 +54,7 @@ function Board() {
         {viewModel.nodes.map((node) => (
           <Sticker ref={nodeRef} key={node.id} {...node} />
         ))}
+        <Arrow start={{ x: 10, y: 10 }} end={{ x: 100, y: 100 }} />
         {viewModel.selectionWindow && (
           <SelectionWindow {...viewModel.selectionWindow} />
         )}
