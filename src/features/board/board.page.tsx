@@ -32,9 +32,12 @@ function Board() {
 
   useWindowEvents(viewModel);
 
+  const windowPosition =
+    viewModel.windowPosition ?? windowPositionModel.position;
+
   return (
     <Layout ref={focusLayoutRef} onKeyDown={viewModel.layout?.onKeyDown}>
-      <Dots />
+      <Dots windowPosition={windowPosition} />
       <Canvas
         ref={canvasRef}
         overlay={
@@ -45,9 +48,7 @@ function Board() {
           />
         }
         onClick={viewModel.canvas?.onClick}
-        windowPosition={
-          viewModel.windowPosition ?? windowPositionModel.position
-        }
+        windowPosition={windowPosition}
       >
         {viewModel.nodes.map((node) => (
           <Sticker ref={nodeRef} key={node.id} {...node} />

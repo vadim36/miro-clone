@@ -1,4 +1,4 @@
-import { addPoints, diffPoints, type Point } from "../../domain/point";
+import { diffPoints, type Point } from "../../domain/point";
 import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import type { ViewModelParams } from "../view-model-params";
 import type { ViewModel } from "../view-model-type";
@@ -21,13 +21,13 @@ export function useWindowDraggingViewModel({
     return {
       nodes: nodesModel.nodes,
       windowPosition: {
-        ...addPoints(windowPositionModel.position, diff),
+        ...diffPoints(diff, windowPositionModel.position),
         zoom: windowPositionModel.position.zoom,
       },
       window: {
         onMouseUp: () => {
           windowPositionModel.setPosition({
-            ...addPoints(windowPositionModel.position, diff),
+            ...diffPoints(diff, windowPositionModel.position),
             zoom: windowPositionModel.position.zoom,
           });
 

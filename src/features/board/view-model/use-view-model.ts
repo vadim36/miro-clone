@@ -26,6 +26,7 @@ import {
   useWindowDraggingViewModel,
   type WindowDraggingViewState,
 } from "./variants/window-dragging";
+import { useZoomDecorator } from "./decorator/zoom";
 
 export type ViewState =
   | AddStickerViewState
@@ -52,6 +53,8 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const nodesDraggingViewModel = useNodesDraggingViewModel(newParams);
   const windowDraggingViewModel = useWindowDraggingViewModel(newParams);
 
+  const zoomDecorator = useZoomDecorator(newParams);
+
   switch (viewState.type) {
     case "add-sticker":
       viewModel = addStickerViewModel();
@@ -75,5 +78,5 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       throw new Error("Invalid view state");
   }
 
-  return viewModel;
+  return zoomDecorator(viewModel);
 }

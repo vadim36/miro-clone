@@ -15,12 +15,18 @@ export function useWindowEvents(viewModel: ViewModel) {
       viewModelRef.current.window?.onMouseMove?.(e);
     }
 
+    function onMouseWheel(e: WheelEvent) {
+      viewModelRef.current.window?.onMouseWheel?.(e);
+    }
+
     window.addEventListener("mouseup", onMouseUp);
     window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("wheel", onMouseWheel);
 
     return () => {
       window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("wheel", onMouseWheel);
     };
   }, [viewModelRef]);
 }
