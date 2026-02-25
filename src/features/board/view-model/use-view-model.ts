@@ -27,6 +27,11 @@ import {
   type WindowDraggingViewState,
 } from "./variants/window-dragging";
 import { useZoomDecorator } from "./decorator/zoom";
+import {
+  useAddArrowViewModel,
+  type AddArrowViewState,
+} from "./variants/add-arrow";
+import { useCommonActionsDecorator } from "./decorator/common-actions";
 
 export type ViewState =
   | AddStickerViewState
@@ -34,7 +39,8 @@ export type ViewState =
   | SelectionWindowViewState
   | EditStickerViewState
   | NodesDraggingViewState
-  | WindowDraggingViewState;
+  | WindowDraggingViewState
+  | AddArrowViewState;
 
 export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const [viewState, setViewState] = useState<ViewState>(() => goToIdle());
@@ -52,12 +58,17 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const editStickerViewModel = useEditStickerViewModel(newParams);
   const nodesDraggingViewModel = useNodesDraggingViewModel(newParams);
   const windowDraggingViewModel = useWindowDraggingViewModel(newParams);
+  const addArrowViewModel = useAddArrowViewModel(newParams);
 
   const zoomDecorator = useZoomDecorator(newParams);
+  const commonActionsDecorator = useCommonActionsDecorator(newParams);
 
   switch (viewState.type) {
     case "add-sticker":
-      viewModel = addStickerViewModel();
+      viewModel = commonActionsDecorator(addStickerViewModel());
+      break;
+    case "add-arrow":
+      viewModel = commonActionsDecorator(addArrowViewModel());
       break;
     case "selection-window":
       viewModel = selectionWindowModel(viewState);
@@ -72,7 +83,7 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       viewModel = windowDraggingViewModel(viewState);
       break;
     case "idle":
-      viewModel = idleViewModel(viewState);
+      viewModel = commonActionsDecorator(idleViewModel(viewState));
       break;
     default:
       throw new Error("Invalid view state");

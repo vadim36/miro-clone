@@ -51,10 +51,14 @@ function Board() {
         onClick={viewModel.canvas?.onClick}
         windowPosition={windowPosition}
       >
-        {viewModel.nodes.map((node) => (
-          <Sticker ref={nodeRef} key={node.id} {...node} />
-        ))}
-        <Arrow start={{ x: 10, y: 10 }} end={{ x: 100, y: 100 }} />
+        {viewModel.nodes.map((node) => {
+          switch (node.type) {
+            case "arrow":
+              return <Arrow key={node.id} {...node} ref={nodeRef} />;
+            default:
+              return <Sticker ref={nodeRef} key={node.id} {...node} />;
+          }
+        })}
         {viewModel.selectionWindow && (
           <SelectionWindow {...viewModel.selectionWindow} />
         )}
@@ -66,7 +70,10 @@ function Board() {
         >
           <StickerIcon />
         </ActionsButton>
-        <ActionsButton>
+        <ActionsButton
+          isActive={viewModel.actions?.addArrow?.isActive}
+          onClick={viewModel.actions?.addArrow?.onClick}
+        >
           <ArrowRightIcon />
         </ActionsButton>
       </Actions>

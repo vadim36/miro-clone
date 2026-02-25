@@ -2,7 +2,6 @@ import { type Selection } from "../../../domain/selection";
 import type { ViewModelParams } from "../../view-model-params";
 import type { ViewModel } from "../../view-model-type";
 import { useDeleteSelected } from "./use-delete-selected";
-import { useGoToAddSticker } from "./use-go-to-add-sticker";
 import { useGoToEditSticker } from "./use-go-to-edit-sticker";
 import { useGoToNodesDragging } from "./use-go-to-nodes-dragging";
 import { useGoToSelectionWindow } from "./use-go-to-selection-window";
@@ -35,7 +34,6 @@ export function useIdleViewModel(params: ViewModelParams) {
   const selection = useSelection(params);
   const deletionSelected = useDeleteSelected(params);
   const goToEditSticker = useGoToEditSticker(params);
-  const goToAddSticker = useGoToAddSticker(params);
   const mouseDown = useMouseDown(params);
   const goToSelectionWindow = useGoToSelectionWindow(params);
   const goToNodesDragging = useGoToNodesDragging(params);
@@ -45,16 +43,15 @@ export function useIdleViewModel(params: ViewModelParams) {
     return {
       layout: {
         onKeyDown: (e) => {
-          goToAddSticker.handleKeyDown(e);
           deletionSelected.handleKeyDown(e, viewState);
         },
       },
       nodes: nodesModel.nodes.map((node) => ({
         ...node,
         isSelected: selection.isSelected(viewState, node.id),
-        onMouseDown: (e) =>
+        onMouseDown: (e: React.MouseEvent) =>
           mouseDown.handleNodeMouseDown(e, viewState, node.id),
-        onMouseUp: (e) => {
+        onMouseUp: (e: React.MouseEvent) => {
           if (!mouseDown.getIsStickerMouseDown(viewState, node.id)) return;
 
           const { preventNext } = goToEditSticker.handleNodeClick(
@@ -80,12 +77,6 @@ export function useIdleViewModel(params: ViewModelParams) {
           goToWindowDragging.handleMouseMove(e, viewState);
         },
         onMouseUp: () => mouseDown.handleWindowMouseUp(viewState),
-      },
-      actions: {
-        addSticker: {
-          isActive: false,
-          onClick: () => goToAddSticker.handleActionButtonClick(),
-        },
       },
     };
   };

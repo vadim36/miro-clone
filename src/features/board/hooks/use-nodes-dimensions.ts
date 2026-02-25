@@ -18,7 +18,7 @@ export function useNodesDimensions() {
     {},
   );
   const resizeObserverRef = useRef<ResizeObserver | undefined>(undefined);
-  const nodeRef: RefCallback<HTMLElement> = useCallback((el) => {
+  const nodeRef: RefCallback<Element> = useCallback((el) => {
     if (!resizeObserverRef.current) {
       resizeObserverRef.current = new ResizeObserver((entries) => {
         const nodesToUpdate = Object.fromEntries(

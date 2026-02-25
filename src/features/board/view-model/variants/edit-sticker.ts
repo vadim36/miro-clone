@@ -1,5 +1,5 @@
 import type { ViewModelParams } from "../view-model-params";
-import type { ViewModel, ViewModelNode } from "../view-model-type";
+import type { ViewModel, ViewModelStickerNode } from "../view-model-type";
 import { goToIdle } from "./idle";
 
 export type EditStickerViewState = {
@@ -13,8 +13,8 @@ export function useEditStickerViewModel({
   setViewState,
 }: ViewModelParams) {
   return (viewState: EditStickerViewState): ViewModel => ({
-    nodes: nodesModel.nodes.map<ViewModelNode>((node) => {
-      if (node.id === viewState.stickerId) {
+    nodes: nodesModel.nodes.map((node) => {
+      if (node.id === viewState.stickerId && node.type === "sticker") {
         return {
           ...node,
           isSelected: true,

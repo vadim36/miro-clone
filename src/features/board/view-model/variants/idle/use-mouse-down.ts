@@ -8,7 +8,7 @@ export function useMouseDown({
   windowPositionModel,
 }: ViewModelParams) {
   function handleOverlayMouseDown(
-    e: React.MouseEvent<HTMLDivElement>,
+    e: React.MouseEvent,
     viewState: IdleViewState,
   ) {
     const point = pointOnScreenToCanvas(
@@ -32,7 +32,7 @@ export function useMouseDown({
   }
 
   function handleNodeMouseDown(
-    e: React.MouseEvent<HTMLButtonElement>,
+    e: React.MouseEvent,
     viewState: IdleViewState,
     nodeId: string,
   ) {

@@ -4,7 +4,7 @@ import { goToEditSticker } from "../edit-sticker";
 
 export function useGoToEditSticker({ setViewState }: ViewModelParams) {
   function handleNodeClick(
-    e: React.MouseEvent<HTMLButtonElement>,
+    e: React.MouseEvent,
     viewState: IdleViewState,
     nodeId: string,
   ) {

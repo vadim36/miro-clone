@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Point } from "../domain/point";
 
 type NodeBase = {
   id: string;
@@ -12,7 +13,13 @@ type StickerNode = NodeBase & {
   text: string;
 };
 
-type Node = StickerNode;
+type ArrowNode = NodeBase & {
+  type: "arrow";
+  start: Point;
+  end: Point;
+};
+
+type Node = StickerNode | ArrowNode;
 
 export function useNodes() {
   const [nodes, setNodes] = useState<Node[]>([
@@ -23,6 +30,12 @@ export function useNodes() {
       x: 100,
       y: 100,
     },
+    {
+      id: crypto.randomUUID(),
+      type: "arrow",
+      start: { x: 300, y: 200 },
+      end: { x: 500, y: 250 },
+    },
   ]);
 
   function addSticker(data: { text: string; x: number; y: number }) {
@@ -31,6 +44,17 @@ export function useNodes() {
       {
         id: crypto.randomUUID(),
         type: "sticker",
+        ...data,
+      },
+    ]);
+  }
+
+  function addArrow(data: { start: Point; end: Point }) {
+    setNodes([
+      ...nodes,
+      {
+        id: crypto.randomUUID(),
+        type: "arrow",
         ...data,
       },
     ]);
@@ -56,21 +80,33 @@ export function useNodes() {
   }
 
   function updateNodePosition(
-    positions: { id: string; x: number; y: number }[],
+    positions: { id: string; point: Point; type?: "start" | "end" }[],
   ) {
     const recordPositions = Object.fromEntries(
       positions.map((position) => [
-        position.id,
-        { x: position.x, y: position.y },
+        `${position.id}${position.type ?? ""}`,
+        position,
       ]),
     );
 
     setNodes((prevNodes) =>
       prevNodes.map((node) => {
+        if (node.type === "arrow") {
+          const newStartPosition = recordPositions[`${node.id}start`];
+          const newEndPosition = recordPositions[`${node.id}end`];
+
+          return {
+            ...node,
+            start: newStartPosition?.point ?? node.start,
+            end: newEndPosition?.point ?? node.end,
+          };
+        }
+
         const newPosition = recordPositions[node.id];
         if (newPosition) {
-          return { ...node, x: newPosition.x, y: newPosition.y };
+          return { ...node, ...newPosition.point };
         }
+
         return node;
       }),
     );
@@ -79,6 +115,7 @@ export function useNodes() {
   return {
     nodes,
     addSticker,
+    addArrow,
     deleteNodes,
     updateSticker,
     updateNodePosition,

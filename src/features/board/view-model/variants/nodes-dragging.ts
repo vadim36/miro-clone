@@ -1,7 +1,7 @@
 import { addPoints, diffPoints, type Point } from "../../domain/point";
 import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import type { ViewModelParams } from "../view-model-params";
-import type { ViewModel, ViewModelNode } from "../view-model-type";
+import type { ViewModel, ViewModelStickerNode } from "../view-model-type";
 import { goToIdle } from "./idle";
 
 export type NodesDraggingViewState = {
@@ -18,9 +18,18 @@ export function useNodesDraggingViewModel({
   windowPositionModel,
 }: ViewModelParams) {
   function getNodes(viewState: NodesDraggingViewState) {
-    return nodesModel.nodes.map<ViewModelNode>((node) => {
+    return nodesModel.nodes.map((node) => {
       if (viewState.nodesIdsToMove.has(node.id)) {
         const diff = diffPoints(viewState.startPoint, viewState.endPoint);
+
+        if (node.type === "arrow") {
+          return {
+            ...node,
+            start: addPoints(node.start, diff),
+            end: addPoints(node.end, diff),
+            isSelected: true,
+          };
+        }
 
         return {
           ...node,
@@ -40,9 +49,34 @@ export function useNodesDraggingViewModel({
       nodes,
       window: {
         onMouseUp: () => {
-          const nodesToMove = nodes.filter((node) =>
-            viewState.nodesIdsToMove.has(node.id),
-          );
+          const nodesToMove = nodes
+            .filter((node) => viewState.nodesIdsToMove.has(node.id))
+            .flatMap((node) => {
+              if (node.type === "arrow") {
+                return [
+                  {
+                    id: node.id,
+                    type: "start" as const,
+                    point: node.start,
+                  },
+                  {
+                    id: node.id,
+                    type: "end" as const,
+                    point: node.end,
+                  },
+                ];
+              }
+
+              return [
+                {
+                  id: node.id,
+                  point: {
+                    x: node.x,
+                    y: node.y,
+                  },
+                },
+              ];
+            });
 
           nodesModel.updateNodePosition(nodesToMove);
 
