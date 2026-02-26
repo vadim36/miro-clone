@@ -1,5 +1,5 @@
 import type { ViewModelParams } from "../view-model-params";
-import type { ViewModel, ViewModelStickerNode } from "../view-model-type";
+import type { ViewModel } from "../view-model-type";
 import { goToIdle } from "./idle";
 
 export type EditStickerViewState = {

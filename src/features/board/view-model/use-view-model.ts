@@ -32,6 +32,10 @@ import {
   type AddArrowViewState,
 } from "./variants/add-arrow";
 import { useCommonActionsDecorator } from "./decorator/common-actions";
+import {
+  useDrawArrowViewModel,
+  type DrawArrowViewState,
+} from "./variants/draw-arrow";
 
 export type ViewState =
   | AddStickerViewState
@@ -40,7 +44,8 @@ export type ViewState =
   | EditStickerViewState
   | NodesDraggingViewState
   | WindowDraggingViewState
-  | AddArrowViewState;
+  | AddArrowViewState
+  | DrawArrowViewState;
 
 export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const [viewState, setViewState] = useState<ViewState>(() => goToIdle());
@@ -59,6 +64,7 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
   const nodesDraggingViewModel = useNodesDraggingViewModel(newParams);
   const windowDraggingViewModel = useWindowDraggingViewModel(newParams);
   const addArrowViewModel = useAddArrowViewModel(newParams);
+  const drawArrowViewModel = useDrawArrowViewModel(newParams);
 
   const zoomDecorator = useZoomDecorator(newParams);
   const commonActionsDecorator = useCommonActionsDecorator(newParams);
@@ -81,6 +87,9 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       break;
     case "window-dragging":
       viewModel = windowDraggingViewModel(viewState);
+      break;
+    case "draw-arrow":
+      viewModel = drawArrowViewModel(viewState);
       break;
     case "idle":
       viewModel = commonActionsDecorator(idleViewModel(viewState));

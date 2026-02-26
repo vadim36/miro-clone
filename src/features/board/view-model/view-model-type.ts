@@ -10,10 +10,10 @@ export type ViewModelStickerNode = {
   y: number;
   isSelected?: boolean;
   isEditing?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (e: React.MouseEvent) => void;
   onTextChange?: (text: string) => void;
-  onMouseDown?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  onMouseUp?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onMouseDown?: (e: React.MouseEvent) => void;
+  onMouseUp?: (e: React.MouseEvent) => void;
 };
 
 export type ViewModelArrowNode = {
@@ -22,9 +22,9 @@ export type ViewModelArrowNode = {
   start: Point;
   end: Point;
   isSelected?: boolean;
-  onClick?: (e: React.MouseEvent<SVGPathElement>) => void;
-  onMouseDown?: (e: React.MouseEvent<SVGPathElement>) => void;
-  onMouseUp?: (e: React.MouseEvent<SVGPathElement>) => void;
+  onClick?: (e: React.MouseEvent) => void;
+  onMouseDown?: (e: React.MouseEvent) => void;
+  onMouseUp?: (e: React.MouseEvent) => void;
 };
 
 export type ViewModelNode = ViewModelStickerNode | ViewModelArrowNode;
