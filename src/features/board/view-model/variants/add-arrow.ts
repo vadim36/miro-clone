@@ -30,6 +30,7 @@ export function useAddArrowViewModel({
                   windowPositionModel.position,
                   canvasRect,
                 ),
+                node.id,
               ),
             ),
         };

@@ -22,6 +22,7 @@ export type ViewModelArrowNode = {
   start: Point;
   end: Point;
   isSelected?: boolean;
+  noPointerEvents?: boolean;
   onClick?: (e: React.MouseEvent) => void;
   onMouseDown?: (e: React.MouseEvent) => void;
   onMouseUp?: (e: React.MouseEvent) => void;

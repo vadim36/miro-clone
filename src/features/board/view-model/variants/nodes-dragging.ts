@@ -1,7 +1,12 @@
-import { addPoints, diffPoints, type Point } from "../../domain/point";
+import {
+  addPoints,
+  diffPoints,
+  isRelativePoint,
+  type Point,
+} from "../../domain/point";
 import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import type { ViewModelParams } from "../view-model-params";
-import type { ViewModel, ViewModelStickerNode } from "../view-model-type";
+import type { ViewModel } from "../view-model-type";
 import { goToIdle } from "./idle";
 
 export type NodesDraggingViewState = {
@@ -25,8 +30,12 @@ export function useNodesDraggingViewModel({
         if (node.type === "arrow") {
           return {
             ...node,
-            start: addPoints(node.start, diff),
-            end: addPoints(node.end, diff),
+            start: isRelativePoint(node.start)
+              ? node.start
+              : addPoints(node.start, diff),
+            end: isRelativePoint(node.end)
+              ? node.end
+              : addPoints(node.end, diff),
             isSelected: true,
           };
         }

@@ -10,6 +10,7 @@ export function Arrow({
   onMouseDown,
   onMouseUp,
   isSelected,
+  noPointerEvents,
 }: {
   start: Point;
   end: Point;
@@ -18,6 +19,7 @@ export function Arrow({
   onClick?: (e: React.MouseEvent<SVGPathElement>) => void;
   onMouseDown?: (e: React.MouseEvent<SVGPathElement>) => void;
   onMouseUp?: (e: React.MouseEvent<SVGPathElement>) => void;
+  noPointerEvents?: boolean;
 }) {
   const vectorCoordinates = diffPoints(start, end);
   const ordinateAngle = Math.atan2(vectorCoordinates.y, vectorCoordinates.x);
@@ -39,7 +41,7 @@ export function Arrow({
         strokeWidth="2"
         strokeLinecap="round"
         className={clsx(
-          "pointer-events-auto",
+          noPointerEvents ? "pointer-events-none" : "pointer-events-auto",
           isSelected && "fill-blue-500 stroke-2 stroke-blue-500",
         )}
         ref={ref}

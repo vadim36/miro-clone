@@ -1,4 +1,4 @@
-import type { Point } from "../../domain/point";
+import { resolveRelativePoint, type Point } from "../../domain/point";
 import {
   createRectFromDimensions,
   createRectFromPoints,
@@ -7,6 +7,7 @@ import {
 } from "../../domain/rect";
 import { pointOnScreenToCanvas } from "../../domain/screen-to-canvas";
 import { selectItems, type Selection } from "../../domain/selection";
+import { createRelativeBase } from "../decorator/resolve-relative";
 import type { ViewModelParams } from "../view-model-params";
 import type { ViewModel } from "../view-model-type";
 import { goToIdle } from "./idle";
@@ -26,12 +27,17 @@ export function useSelectionWindowViewModel({
   windowPositionModel,
 }: ViewModelParams) {
   function getNodes(viewState: SelectionWindowViewState, rect: Rect) {
+    const relativeBase = createRelativeBase(nodesModel.nodes);
+
     return nodesModel.nodes.map((node) => {
       const nodeDimensions = nodesDimensions[node.id];
       const nodeRect =
         node.type === "sticker"
           ? createRectFromDimensions(node, nodeDimensions)
-          : createRectFromPoints(node.start, node.end);
+          : createRectFromPoints(
+              resolveRelativePoint(relativeBase, node.start),
+              resolveRelativePoint(relativeBase, node.end),
+            );
 
       return {
         ...node,

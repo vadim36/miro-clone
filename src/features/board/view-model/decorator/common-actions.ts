@@ -8,6 +8,7 @@ export function useCommonActionsDecorator({ setViewState }: ViewModelParams) {
     return {
       ...viewModel,
       layout: {
+        ...viewModel.layout,
         onKeyDown: (e) => {
           viewModel.layout?.onKeyDown?.(e);
 
@@ -19,7 +20,6 @@ export function useCommonActionsDecorator({ setViewState }: ViewModelParams) {
             setViewState(goToAddArrow());
           }
         },
-        ...viewModel.layout,
       },
       actions: {
         addArrow: {

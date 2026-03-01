@@ -36,6 +36,7 @@ import {
   useDrawArrowViewModel,
   type DrawArrowViewState,
 } from "./variants/draw-arrow";
+import { useResolveRelativeStaticDecorator } from "./decorator/resolve-relative";
 
 export type ViewState =
   | AddStickerViewState
@@ -71,10 +72,12 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
 
   switch (viewState.type) {
     case "add-sticker":
-      viewModel = commonActionsDecorator(addStickerViewModel());
+      viewModel = addStickerViewModel();
+      viewModel = commonActionsDecorator(viewModel);
       break;
     case "add-arrow":
-      viewModel = commonActionsDecorator(addArrowViewModel());
+      viewModel = addArrowViewModel();
+      viewModel = commonActionsDecorator(viewModel);
       break;
     case "selection-window":
       viewModel = selectionWindowModel(viewState);
@@ -92,11 +95,15 @@ export function useViewModel(params: Omit<ViewModelParams, "setViewState">) {
       viewModel = drawArrowViewModel(viewState);
       break;
     case "idle":
-      viewModel = commonActionsDecorator(idleViewModel(viewState));
+      viewModel = idleViewModel(viewState);
+      viewModel = commonActionsDecorator(viewModel);
       break;
     default:
       throw new Error("Invalid view state");
   }
 
-  return zoomDecorator(viewModel);
+  viewModel = zoomDecorator(viewModel);
+  viewModel = useResolveRelativeStaticDecorator(viewModel);
+
+  return viewModel;
 }

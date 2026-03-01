@@ -19,22 +19,29 @@ type ArrowNode = NodeBase & {
   end: Point;
 };
 
-type Node = StickerNode | ArrowNode;
+export type Node = StickerNode | ArrowNode;
 
 export function useNodes() {
   const [nodes, setNodes] = useState<Node[]>([
     {
-      id: crypto.randomUUID(),
+      id: "1",
       type: "sticker",
       text: "Default",
       x: 100,
       y: 100,
     },
     {
+      id: "2",
+      type: "sticker",
+      text: "Default",
+      x: 300,
+      y: 300,
+    },
+    {
       id: crypto.randomUUID(),
       type: "arrow",
-      start: { x: 300, y: 200 },
-      end: { x: 500, y: 250 },
+      start: { x: 10, y: 10, idRelativeTo: "1" },
+      end: { x: 20, y: 20, idRelativeTo: "2" },
     },
   ]);
 
@@ -61,7 +68,24 @@ export function useNodes() {
   }
 
   function deleteNodes(ids: string[]) {
-    setNodes((prev) => prev.filter((node) => !ids.includes(node.id)));
+    setNodes((prev) => {
+      const relativeArrowsIds = prev
+        .filter(
+          (node) =>
+            (node.type === "arrow" &&
+              node.start.idRelativeTo &&
+              ids.includes(node.start.idRelativeTo)) ||
+            (node.type === "arrow" &&
+              node.end.idRelativeTo &&
+              ids.includes(node.end.idRelativeTo)),
+        )
+        .map((node) => node.id);
+
+      return prev.filter(
+        (node) =>
+          !ids.includes(node.id) && !relativeArrowsIds.includes(node.id),
+      );
+    });
   }
 
   function updateSticker(id: string, text: string) {
