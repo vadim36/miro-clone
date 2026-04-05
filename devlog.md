@@ -7,7 +7,7 @@
 
 2. Настройка линтера и prettier для архитектуры
    Линтер устанавливает архитектурные границы
-   Пакетры для линтера: eslint-plugin-boundaries esling-import-resolver-typescript vite-tsconfig-paths
+   Пакетры для линтера: eslint-plugin-boundaries eslint-import-resolver-typescript vite-tsconfig-paths
 
 3. Настройка роутинга
    Самая актуальная библиотека - **react-router-dom**. Есть три варианта работы с роутингом: framework - переусложнен для SPA, declarative - если что сложно переходить на SSR, нет возможности определять загрузку данных до рендеринга. Data - наиболее оптимальный вариант
